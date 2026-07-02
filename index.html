@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unité 11 — De jolis parcours</title>
+<style>
+  :root{
+    --blue:#2b5aa5;
+    --blue-dark:#1d3d73;
+    --blue-light:#eaf1fb;
+    --green:#2e8b57;
+    --red:#c0392b;
+    --grey:#f4f5f7;
+    --border:#dbe2ea;
+    --text:#28313c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:var(--grey);
+    color:var(--text);
+    line-height:1.5;
+  }
+  header{
+    background:linear-gradient(120deg, var(--blue-dark), var(--blue));
+    color:#fff;
+    padding:28px 20px 22px;
+    text-align:center;
+  }
+  header h1{margin:0 0 6px; font-size:1.6rem;}
+  header p{margin:0; opacity:.9; font-size:.95rem;}
+
+  nav.main-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:6px;
+    background:#fff;
+    border-bottom:2px solid var(--border);
+    padding:10px 10px;
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  nav.main-tabs button{
+    border:none;
+    background:var(--blue-light);
+    color:var(--blue-dark);
+    padding:10px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:.92rem;
+    font-weight:600;
+    transition:.15s;
+  }
+  nav.main-tabs button:hover{background:#d7e6fb;}
+  nav.main-tabs button.active{background:var(--blue); color:#fff;}
+
+  main{max-width:900px; margin:0 auto; padding:24px 16px 60px;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  nav.sub-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:18px;
+  }
+  nav.sub-tabs button{
+    border:1px solid var(--blue);
+    background:#fff;
+    color:var(--blue);
+    padding:7px 14px;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:.85rem;
+    font-weight:600;
+  }
+  nav.sub-tabs button.active{background:var(--blue); color:#fff;}
+  .sub-panel{display:none;}
+  .sub-panel.active{display:block;}
+
+  .card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 20px;
+    margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .card h2{margin-top:0; color:var(--blue-dark); font-size:1.15rem; border-bottom:2px solid var(--blue-light); padding-bottom:8px;}
+  .card h3{color:var(--blue); font-size:1.02rem; margin-bottom:6px;}
+  table.gram{width:100%; border-collapse:collapse; margin:10px 0; font-size:.9rem;}
+  table.gram th, table.gram td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+  table.gram th{background:var(--blue-light); color:var(--blue-dark);}
+  ul.tight li, ol.tight li{margin-bottom:4px;}
+  .note{
+    background:#fff8e1;
+    border-left:4px solid #f1c40f;
+    padding:8px 12px;
+    font-size:.88rem;
+    margin:10px 0;
+    border-radius:4px;
+  }
+  code, .ex-fr{font-style:italic; color:#444;}
+
+  .exercise{
+    background:var(--blue-light);
+    border:1px solid #cddcf2;
+    border-radius:10px;
+    padding:16px 18px;
+    margin:16px 0;
+  }
+  .exercise h3{margin-top:0; color:var(--blue-dark);}
+  .exercise ol{padding-left:22px;}
+  .exercise li{margin-bottom:10px;}
+  .qcm-item{margin-bottom:14px; padding-bottom:10px; border-bottom:1px dashed #cddcf2;}
+  .qcm-item:last-of-type{border-bottom:none;}
+  .qcm-item p{margin:0 0 6px; font-weight:600; font-size:.92rem;}
+  .qcm-item label{
+    display:block;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:6px 10px;
+    margin-bottom:5px;
+    cursor:pointer;
+    font-size:.88rem;
+  }
+  .qcm-item label:hover{border-color:var(--blue);}
+  .match-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:8px 10px;
+    margin-bottom:8px;
+  }
+  .match-item .emoji{font-size:1.3rem; min-width:28px; text-align:center;}
+  .match-item select{
+    border:1px solid #b7c6de;
+    border-radius:5px;
+    padding:4px 6px;
+    font-size:.88rem;
+    flex:1;
+  }
+  select.correct{border-color:var(--green); background:#eafaf0;}
+  select.incorrect{border-color:var(--red); background:#fdecea;}
+  .letter-card{
+    background:#fbfaf5;
+    border:1px solid #e6dfc8;
+    border-left:4px solid #c9a227;
+    border-radius:6px;
+    padding:14px 18px;
+    font-style:italic;
+    font-size:.9rem;
+    margin:10px 0;
+    white-space:pre-line;
+  }
+  input[type="text"].gap{
+    border:1px solid #b7c6de;
+    border-radius:5px;
+    padding:3px 6px;
+    font-size:.9rem;
+    width:110px;
+    margin:0 3px;
+  }
+  input.correct{border-color:var(--green); background:#eafaf0;}
+  input.incorrect{border-color:var(--red); background:#fdecea;}
+  .qcm-item.correct{background:#eafaf0;}
+  .qcm-item.incorrect{background:#fdecea;}
+  .feedback{font-size:.82rem; margin-left:6px; font-weight:600;}
+  .feedback.correct{color:var(--green);}
+  .feedback.incorrect{color:var(--red);}
+
+  .check-btn{
+    background:var(--blue);
+    color:#fff;
+    border:none;
+    padding:9px 18px;
+    border-radius:20px;
+    font-weight:700;
+    cursor:pointer;
+    font-size:.88rem;
+    margin-top:6px;
+  }
+  .check-btn:hover{background:var(--blue-dark);}
+  .result{
+    margin-top:10px;
+    font-weight:700;
+    font-size:.92rem;
+  }
+  .result.ok{color:var(--green);}
+  .result.mid{color:#b8860b;}
+  .result.low{color:var(--red);}
+
+  #global-score{
+    position:fixed;
+    bottom:14px;
+    right:14px;
+    background:var(--blue-dark);
+    color:#fff;
+    padding:10px 16px;
+    border-radius:24px;
+    font-size:.85rem;
+    font-weight:700;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+    z-index:20;
+  }
+  @media(max-width:520px){
+    header h1{font-size:1.25rem;}
+    nav.main-tabs button{padding:8px 12px; font-size:.82rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Unité 11 — « De jolis parcours »</h1>
+  <p>Grammaire · Vocabulaire · Expressions fonctionnelles · Phonétique · Culture</p>
+</header>
+
+<nav class="main-tabs">
+  <button data-tab="inicio" class="active">🏠 Inicio</button>
+  <button data-tab="gramatica">📘 Gramática</button>
+  <button data-tab="vocabulario">🗂️ Vocabulario</button>
+  <button data-tab="expresiones">💬 Expresiones</button>
+  <button data-tab="fonetica">🔊 Fonética</button>
+  <button data-tab="cultura">🌍 Culture</button>
+</nav>
+
+<main>
+
+  <!-- ===================== INICIO ===================== -->
+  <section id="inicio" class="tab-panel active">
+    <div class="card">
+      <h2>Objectifs de l'unité</h2>
+      <ul class="tight">
+        <li>Parler de sa formation</li>
+        <li>Remercier</li>
+        <li>Écrire un message formel</li>
+        <li>Parler de ses projets professionnels</li>
+        <li>Exprimer une évidence</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Cómo usar esta página</h2>
+      <p>Navega por las pestañas de arriba. Cada pestaña contiene la <strong>explicación</strong> del tema y, debajo, uno o varios <strong>ejercicios</strong>. Completa las respuestas y pulsa el botón <strong>«Cargar respuestas»</strong> de cada ejercicio para corregirlo al instante (verde = correcto, rojo = incorrecto, con la respuesta correcta indicada).</p>
+      <p>Abajo a la derecha verás tu <strong>puntuación global</strong>, que se actualiza cada vez que corriges un ejercicio.</p>
+    </div>
+    <div class="card">
+      <h2>Récapitulatif — priorités pour l'examen</h2>
+      <table class="gram">
+        <tr><th>Grammaire</th><td>Mise en relief · Discours rapporté au présent · Pronom COI « y »</td></tr>
+        <tr><th>Vocabulaire</th><td>Système scolaire français · Monde du travail · Expressions imagées</td></tr>
+        <tr><th>Fonctionnel</th><td>Message formel · Remerciements · Exprimer une évidence · Projets professionnels</td></tr>
+        <tr><th>Phonétique</th><td>Distinguer [ø] / [o] / [u]</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== GRAMATICA ===================== -->
+  <section id="gramatica" class="tab-panel">
+    <nav class="sub-tabs">
+      <button data-subtab="mise" class="active">La mise en relief</button>
+      <button data-subtab="rapporte">Le discours rapporté</button>
+      <button data-subtab="y">Le pronom « y »</button>
+    </nav>
+
+    <!-- MISE EN RELIEF -->
+    <div id="mise" class="sub-panel active">
+      <div class="card">
+        <h2>La mise en relief</h2>
+        <p><strong>Fonction :</strong> insister sur un élément de la phrase (sujet ou complément).</p>
+        <table class="gram">
+          <tr><th>Pour insister sur…</th><th>SUJET</th><th>COMPLÉMENT</th></tr>
+          <tr><td>Nom / groupe nominal</td>
+              <td><strong>C'est / Ce sont</strong> + nom + <strong>qui</strong>… <br><span class="ex-fr">C'est la prof qui a changé ma vie.</span></td>
+              <td><strong>C'est / Ce sont</strong> + nom + <strong>que</strong>… <br><span class="ex-fr">C'est une expérience que je ne regrette pas.</span></td></tr>
+          <tr><td>Pronom tonique</td>
+              <td><strong>C'est</strong> + moi/toi/lui/elle/nous/vous + <strong>qui</strong>… <br><span class="ex-fr">C'est vous qui m'avez fait découvrir le théâtre.</span></td>
+              <td><strong>C'est</strong> + moi/toi/lui/elle/nous/vous + <strong>que</strong>… <br><span class="ex-fr">C'est vous que j'ai contacté.</span></td></tr>
+          <tr><td>Pronom démonstratif</td>
+              <td><strong>C'est</strong> + ce/cela/ça + <strong>qui</strong>… <br><span class="ex-fr">C'est ce qui me plaît ici.</span></td>
+              <td><strong>C'est</strong> + ce/cela/ça + <strong>que</strong>… <br><span class="ex-fr">C'est ce que j'ai préféré au lycée.</span></td></tr>
+        </table>
+        <div class="note">
+          <strong>Remarques :</strong>
+          <ul class="tight">
+            <li><strong>Que → Qu'</strong> devant une voyelle.</li>
+            <li>À l'oral on utilise souvent <strong>c'est</strong> (et non « ce sont ») avec la 3e personne du pluriel.</li>
+            <li>On peut placer <strong>Ce qui / Ce que</strong> en début de phrase, en ajoutant <strong>c'est / ce sont</strong> plus loin : <span class="ex-fr">Ce qui est le plus difficile, c'est l'organisation du travail.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 1 — Échauffement : ¿se insiste en el sujeto o en el complemento?</h3>
+        <p style="font-size:.85rem;">Para cada frase, indica sobre qué elemento se pone énfasis.</p>
+        <div id="mise-ex0">
+          <div class="qcm-item" data-answer="c">
+            <p>a. Ce sont des matières que j'ai toujours aimées.</p>
+            <label><input type="radio" name="me0a" value="s"> Sujet</label>
+            <label><input type="radio" name="me0a" value="c"> Complément</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>b. C'est une expérience que je ne regrette pas.</p>
+            <label><input type="radio" name="me0b" value="s"> Sujet</label>
+            <label><input type="radio" name="me0b" value="c"> Complément</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>c. L'ambiance, c'est ce que j'ai préféré au lycée.</p>
+            <label><input type="radio" name="me0c" value="s"> Sujet</label>
+            <label><input type="radio" name="me0c" value="c"> Complément</label>
+          </div>
+          <div class="qcm-item" data-answer="s">
+            <p>d. C'est un prof qui a changé ma vie.</p>
+            <label><input type="radio" name="me0d" value="s"> Sujet</label>
+            <label><input type="radio" name="me0d" value="c"> Complément</label>
+          </div>
+          <div class="qcm-item" data-answer="s">
+            <p>e. C'est vous qui m'avez fait découvrir le théâtre.</p>
+            <label><input type="radio" name="me0e" value="s"> Sujet</label>
+            <label><input type="radio" name="me0e" value="c"> Complément</label>
+          </div>
+          <div class="qcm-item" data-answer="s">
+            <p>f. Ce sont eux qui m'ont permis d'avancer.</p>
+            <label><input type="radio" name="me0f" value="s"> Sujet</label>
+            <label><input type="radio" name="me0f" value="c"> Complément</label>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 2 — Complète avec « qui », « que » ou « qu' »</h3>
+        <ol id="mise-ex1">
+          <li>C'est la prof <input type="text" class="gap" data-answer="qui"> a changé ma vie.</li>
+          <li>C'est une expérience <input type="text" class="gap" data-answer="que"> je ne regrette pas.</li>
+          <li>C'est vous <input type="text" class="gap" data-answer="qui"> m'avez fait découvrir le théâtre.</li>
+          <li>C'est vous <input type="text" class="gap" data-answer="que"> j'ai contacté.</li>
+          <li>C'est ce <input type="text" class="gap" data-answer="qui"> me plaît ici.</li>
+          <li>C'est ce <input type="text" class="gap" data-answer="que"> j'ai préféré au lycée.</li>
+          <li>Ce sont eux <input type="text" class="gap" data-answer="qui"> m'ont motivé.</li>
+          <li>Ce sont elles <input type="text" class="gap" data-answer="que"> j'ai guidées.</li>
+          <li>C'est elle <input type="text" class="gap" data-answer="qui"> a eu la meilleure note.</li>
+          <li>C'est l'expérience <input type="text" class="gap" data-answer="qu'"> on a vécue ensemble.</li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 3 — Entraînement : choisis le pronom correct</h3>
+        <ol id="mise-ex1b">
+          <li>C'est l'université <input type="text" class="gap" data-answer="qui"> a les meilleurs résultats.</li>
+          <li>C'est la littérature <input type="text" class="gap" data-answer="qu'"> il étudie.</li>
+          <li>Ce sont les matières <input type="text" class="gap" data-answer="qui"> l'intéressent le plus.</li>
+          <li>C'est l'examen <input type="text" class="gap" data-answer="que"> j'ai raté l'an dernier.</li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 4 — Transforme avec un pronom tonique (c'est/ce sont… qui/que)</h3>
+        <p style="font-size:.85rem;">Escribe la frase completa con mise en relief. Ejemplo: <span class="ex-fr">Il fait une formation en alternance. → C'est lui qui fait une formation en alternance.</span></p>
+        <ol id="mise-ex2">
+          <li>Vous réussissez tous les examens. →
+            <input type="text" class="gap" style="width:320px" data-answer="c'est vous qui réussissez tous les examens"></li>
+          <li>Mes voisins ont étudié à l'étranger. →
+            <input type="text" class="gap" style="width:320px" data-answer="ce sont eux qui ont étudié à l'étranger|c'est eux qui ont étudié à l'étranger"></li>
+          <li>Nous étudions le droit. →
+            <input type="text" class="gap" style="width:320px" data-answer="c'est nous qui étudions le droit"></li>
+          <li>Ils ont eu les meilleures notes. →
+            <input type="text" class="gap" style="width:320px" data-answer="ce sont eux qui ont eu les meilleures notes|c'est eux qui ont eu les meilleures notes"></li>
+          <li>Je vous ai appelé hier. →
+            <input type="text" class="gap" style="width:320px" data-answer="c'est vous que j'ai appelé hier"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 5 — « Ce qui » ou « Ce que »</h3>
+        <ol id="mise-ex3">
+          <li><input type="text" class="gap" data-answer="ce qui"> est le plus difficile, c'est l'organisation du travail.</li>
+          <li><input type="text" class="gap" data-answer="ce que"> j'ai préféré au lycée, ce sont les fêtes de fin d'année.</li>
+          <li><input type="text" class="gap" data-answer="ce qui"> me plaît dans ce métier, c'est la liberté.</li>
+          <li><input type="text" class="gap" data-answer="ce que"> je voudrais faire, c'est voyager.</li>
+          <li><input type="text" class="gap" data-answer="ce que"> ce prof m'a donné, c'est l'amour des livres.</li>
+          <li><input type="text" class="gap" data-answer="ce qui"> est formidable, c'est l'ambiance de ce lycée.</li>
+          <li><input type="text" class="gap" data-answer="ce qu'"> il faut faire, c'est un CV original.</li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+    </div>
+
+    <!-- DISCOURS RAPPORTE -->
+    <div id="rapporte" class="sub-panel">
+      <div class="card">
+        <h2>Le discours rapporté au présent</h2>
+        <p><strong>Fonction :</strong> rapporter les paroles de quelqu'un (discours indirect).</p>
+        <p><strong>Phrase déclarative :</strong> verbe (dire, répondre, affirmer, ajouter, annoncer, déclarer, expliquer, répéter…) + <strong>que</strong>.<br>
+        <span class="ex-fr">« C'est plus facile pour nous d'avoir un CV d'une page. » → Ils disent que c'est plus facile pour eux d'avoir un CV d'une page.</span></p>
+        <p><strong>Question :</strong> verbe (demander, vouloir savoir, aimer savoir…) + mot interrogatif.<br>
+        <span class="ex-fr">« Pourquoi ce poste vous intéresse ? » → Elle demande pourquoi ce poste m'intéresse.</span></p>
+        <div class="note">⚠️ Il faut changer les pronoms quand c'est nécessaire (je → il/elle, nous → eux, etc.)</div>
+        <table class="gram">
+          <tr><th>Discours direct</th><th>Discours indirect</th></tr>
+          <tr><td>Est-ce que / pas d'interrogatif</td><td><strong>si</strong></td></tr>
+          <tr><td>Qu'est-ce que</td><td><strong>ce que</strong></td></tr>
+          <tr><td>Qu'est-ce qui</td><td><strong>ce qui</strong></td></tr>
+        </table>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 1 — Complète avec « que »</h3>
+        <ol id="rap-ex1">
+          <li>« C'est plus facile pour nous. » → Ils disent <input type="text" class="gap" data-answer="que"> c'est plus facile pour eux.</li>
+          <li>« Je suis très motivé. » → Il affirme <input type="text" class="gap" data-answer="qu'"> il est très motivé.</li>
+          <li>« Nous avons trouvé du travail. » → Ils expliquent <input type="text" class="gap" data-answer="que"> ils ont trouvé du travail.</li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 2 — « si », « ce que » ou « ce qui »</h3>
+        <ol id="rap-ex2">
+          <li>« Est-ce que le CV est utile ? » → Elle se demande <input type="text" class="gap" data-answer="si"> le CV est utile.</li>
+          <li>« Qu'est-ce que vous pouvez apporter à l'entreprise ? » → On vous demande <input type="text" class="gap" data-answer="ce que"> vous pouvez apporter à l'entreprise.</li>
+          <li>« Qu'est-ce qui est important dans un CV ? » → Ils se demandent <input type="text" class="gap" data-answer="ce qui"> est important dans un CV.</li>
+          <li>« Est-ce que tu as un diplôme ? » → Je me demande <input type="text" class="gap" data-answer="si"> tu as un diplôme.</li>
+          <li>« Qu'est-ce qui vous motive ? » → Elle demande <input type="text" class="gap" data-answer="ce qui"> me motive.</li>
+          <li>« Qu'est-ce que tu penses de ce poste ? » → Il demande <input type="text" class="gap" data-answer="ce que"> je pense de ce poste.</li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 3 — Entraînement : mets ces phrases au discours rapporté</h3>
+        <ol id="rap-ex3">
+          <li>« Est-ce que tu veux changer de métier ? » → Il demande à son amie <input type="text" class="gap" data-answer="si"> elle veut changer de métier.</li>
+          <li>« Qu'est-ce que tu as mis dans la partie « compétences » de ton CV ? » → Le coach demande à Anita <input type="text" class="gap" data-answer="ce qu'"> elle a mis dans la partie « compétences » de son CV.</li>
+          <li>« Qu'est-ce qui est difficile dans le métier de comédien ? » → Peter voudrait savoir <input type="text" class="gap" data-answer="ce qui"> est difficile dans le métier de comédien.</li>
+          <li>« Quand as-tu actualisé ton CV ? » → Lin demande à Léa <input type="text" class="gap" data-answer="quand"> elle a actualisé son CV.</li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+    </div>
+
+    <!-- PRONOM Y -->
+    <div id="y" class="sub-panel">
+      <div class="card">
+        <h2>Le pronom COI « y »</h2>
+        <p><strong>Fonction :</strong> remplacer le complément d'un verbe suivi de la préposition <strong>à</strong> (chose ou idée, PAS une personne).</p>
+        <p class="ex-fr">Tu réponds à ce message ? → Oui, j'y réponds tout de suite !</p>
+        <p><strong>Position :</strong> affirmatif/négatif → <strong>avant</strong> le verbe (<span class="ex-fr">J'y ai bien réfléchi. / Je n'y ai pas réfléchi.</span>) ; impératif → <strong>après</strong> le verbe (<span class="ex-fr">Pensez-y !</span>)</p>
+        <div class="note">⚠️ Pour les <strong>personnes</strong>, on utilise toujours <strong>à + pronom tonique</strong> (moi, toi, lui, elle, nous, vous, eux, elles), jamais « y ». <br>
+        <span class="ex-fr">Il pense à son collègue → Il pense à lui. / Il pense à ses vacances → Il y pense.</span></div>
+        <p><strong>Verbes fréquents avec « à » :</strong> s'intéresser à, penser à, répondre à, faire attention à, réfléchir à, s'habituer à, jouer à.</p>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 1 — Échauffement : trouve l'infinitif du verbe et sa préposition</h3>
+        <p style="font-size:.85rem;">Ejemplo: <span class="ex-fr">Vous y allez ? → aller à</span></p>
+        <ol id="y-ex0">
+          <li>Il y pense depuis toujours. → <input type="text" class="gap" data-answer="penser à" style="width:140px"></li>
+          <li>Vous n'y arrivez pas. → <input type="text" class="gap" data-answer="arriver à" style="width:140px"></li>
+          <li>J'y ai bien réfléchi. → <input type="text" class="gap" data-answer="réfléchir à" style="width:140px"></li>
+          <li>Je n'y réponds pas. → <input type="text" class="gap" data-answer="répondre à" style="width:140px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 2 — « y » ou « à + pronom tonique »</h3>
+        <ol id="y-ex1">
+          <li>Il pense à ses vacances. → Il <input type="text" class="gap" data-answer="y"> pense.</li>
+          <li>Il pense à son collègue. → Il pense <input type="text" class="gap" data-answer="à lui">.</li>
+          <li>Tu réponds à ce message ? → Oui, j'<input type="text" class="gap" data-answer="y"> réponds tout de suite.</li>
+          <li>Elle s'intéresse à la musique. → Elle s'<input type="text" class="gap" data-answer="y"> intéresse.</li>
+          <li>Nous faisons attention à nos amis. → Nous faisons attention <input type="text" class="gap" data-answer="à eux">.</li>
+          <li>Vous réfléchissez à votre avenir ? → Oui, nous <input type="text" class="gap" data-answer="y"> réfléchissons.</li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 3 — La position de « y »</h3>
+        <ol id="y-ex2">
+          <li>(réfléchir, passé composé, affirmatif) J'<input type="text" class="gap" data-answer="y ai réfléchi" style="width:170px">.</li>
+          <li>(s'intéresser, présent, négatif) Je ne m'<input type="text" class="gap" data-answer="y intéresse pas" style="width:170px">.</li>
+          <li>(penser, impératif) <input type="text" class="gap" data-answer="pensez-y" style="width:130px"> !</li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 4 — Entraînement : « y » ou « à + pronom tonique »</h3>
+        <ol id="y-ex3">
+          <li>Je réponds toujours aux mails. → J'<input type="text" class="gap" data-answer="y réponds toujours" style="width:170px">.</li>
+          <li>Je réponds à mes clients. → Je réponds <input type="text" class="gap" data-answer="à eux" style="width:100px">.</li>
+          <li>On fait attention à la santé des employés. → On <input type="text" class="gap" data-answer="y fait attention" style="width:170px">.</li>
+          <li>Je pense à mes collègues. → Je pense <input type="text" class="gap" data-answer="à eux" style="width:100px">.</li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VOCABULARIO ===================== -->
+  <section id="vocabulario" class="tab-panel">
+    <nav class="sub-tabs">
+      <button data-subtab="etudes" class="active">Les études</button>
+      <button data-subtab="travail">Le monde du travail</button>
+    </nav>
+
+    <div id="etudes" class="sub-panel active">
+      <div class="card">
+        <h2>Le système scolaire français</h2>
+        <table class="gram">
+          <tr><th>Niveau</th><th>Âges</th><th>Classes</th></tr>
+          <tr><td>École maternelle</td><td>3-6 ans</td><td>petite, moyenne, grande section</td></tr>
+          <tr><td>École élémentaire</td><td>6-11 ans</td><td>CP, CE1, CE2, CM1, CM2</td></tr>
+          <tr><td><strong>Collège</strong></td><td>11-15 ans</td><td>6e, 5e, 4e, 3e</td></tr>
+          <tr><td><strong>Lycée</strong></td><td>15-18 ans</td><td>seconde, première, terminale</td></tr>
+          <tr><td><strong>Enseignement supérieur</strong></td><td>tous âges</td><td>université, écoles, formations pro</td></tr>
+        </table>
+        <h3>Les diplômes (du plus bas au plus élevé)</h3>
+        <p>le baccalauréat (bac) → un bachelor (bac+3, <em>privé</em>) / une licence (bac+3, <em>nationale</em>) → un master 1 (bac+4) → un master 2 (bac+5)</p>
+        <h3>Vocabulaire utile</h3>
+        <p>l'année de césure · commencer ≠ arrêter ses études · être en 1re/2e/3e année · la fac de droit · la formation en alternance · avoir une bonne/mauvaise note · la mention (assez bien / bien / très bien) · passer le bac ≠ réussir/rater un examen · redoubler une classe · un(e) élève ≠ un(e) étudiant(e)</p>
+      </div>
+
+      <div class="exercise">
+        <h3>Quiz — Les études</h3>
+        <div id="etudes-ex1">
+          <div class="qcm-item" data-answer="c">
+            <p>1. Comment s'appelle le diplôme « bac + 5 » ?</p>
+            <label><input type="radio" name="et1" value="a"> la licence</label>
+            <label><input type="radio" name="et1" value="b"> le bachelor</label>
+            <label><input type="radio" name="et1" value="c"> le master 2</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>2. Un(e) élève qui échoue à son année doit…</p>
+            <label><input type="radio" name="et2" value="a"> réussir</label>
+            <label><input type="radio" name="et2" value="b"> redoubler</label>
+            <label><input type="radio" name="et2" value="c"> enseigner</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>3. La licence est un diplôme…</p>
+            <label><input type="radio" name="et3" value="a"> privé</label>
+            <label><input type="radio" name="et3" value="b"> national</label>
+            <label><input type="radio" name="et3" value="c"> régional</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>4. Entre 11 et 15 ans, un élève français est au…</p>
+            <label><input type="radio" name="et4" value="a"> lycée</label>
+            <label><input type="radio" name="et4" value="b"> collège</label>
+            <label><input type="radio" name="et4" value="c"> université</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>5. « Avoir bac+4 » correspond à…</p>
+            <label><input type="radio" name="et5" value="a"> un master 1</label>
+            <label><input type="radio" name="et5" value="b"> une licence</label>
+            <label><input type="radio" name="et5" value="c"> un bachelor</label>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 2 — Complète le message avec le bon mot</h3>
+        <p style="font-size:.9rem; line-height:1.8;">
+          Je viens de m'inscrire en première <input type="text" class="gap" data-answer="année"> de psychologie à l'université.
+          Mon objectif, c'est de réussir ma licence en trois ans. Si j'étudie bien, j'aurai peut-être une
+          <input type="text" class="gap" data-answer="mention"> bien ou très bien ! Après la licence, je vais faire un master 1 puis un
+          <input type="text" class="gap" data-answer="master 2" style="width:110px">. Et je peux même faire un doctorat après ces cinq années d'
+          <input type="text" class="gap" data-answer="études"> supérieures ! Je ferai une pause pendant mes études. L'année de
+          <input type="text" class="gap" data-answer="césure">, c'est important pour découvrir d'autres choses.
+        </p>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 3 — Associe chaque émoticône au verbe correspondant</h3>
+        <div id="etudes-ex3">
+          <div class="match-item">
+            <span class="emoji">✅</span>
+            <select data-answer="reussir">
+              <option value="">-- Choisis --</option>
+              <option value="reussir">Réussir un examen</option>
+              <option value="bonne">Avoir une bonne note</option>
+              <option value="rater">Rater un examen</option>
+              <option value="mauvaise">Avoir une mauvaise note</option>
+              <option value="passer">Passer un examen</option>
+            </select>
+          </div>
+          <div class="match-item">
+            <span class="emoji">🎓</span>
+            <select data-answer="bonne">
+              <option value="">-- Choisis --</option>
+              <option value="reussir">Réussir un examen</option>
+              <option value="bonne">Avoir une bonne note</option>
+              <option value="rater">Rater un examen</option>
+              <option value="mauvaise">Avoir une mauvaise note</option>
+              <option value="passer">Passer un examen</option>
+            </select>
+          </div>
+          <div class="match-item">
+            <span class="emoji">❌</span>
+            <select data-answer="rater">
+              <option value="">-- Choisis --</option>
+              <option value="reussir">Réussir un examen</option>
+              <option value="bonne">Avoir une bonne note</option>
+              <option value="rater">Rater un examen</option>
+              <option value="mauvaise">Avoir une mauvaise note</option>
+              <option value="passer">Passer un examen</option>
+            </select>
+          </div>
+          <div class="match-item">
+            <span class="emoji">😕</span>
+            <select data-answer="mauvaise">
+              <option value="">-- Choisis --</option>
+              <option value="reussir">Réussir un examen</option>
+              <option value="bonne">Avoir une bonne note</option>
+              <option value="rater">Rater un examen</option>
+              <option value="mauvaise">Avoir une mauvaise note</option>
+              <option value="passer">Passer un examen</option>
+            </select>
+          </div>
+          <div class="match-item">
+            <span class="emoji">✏️</span>
+            <select data-answer="passer">
+              <option value="">-- Choisis --</option>
+              <option value="reussir">Réussir un examen</option>
+              <option value="bonne">Avoir une bonne note</option>
+              <option value="rater">Rater un examen</option>
+              <option value="mauvaise">Avoir une mauvaise note</option>
+              <option value="passer">Passer un examen</option>
+            </select>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+    </div>
+
+    <div id="travail" class="sub-panel">
+      <div class="card">
+        <h2>Le monde du travail</h2>
+        <p><strong>Secteurs :</strong> la beauté, le bien-être, la communication, la formation, l'informatique, le management, le marketing, le nettoyage, le numérique, la restauration, le sport.</p>
+        <p><strong>Professions :</strong> l'agent(e) d'entretien, le/la chef(fe) d'entreprise = l'entrepreneur(e), le coiffeur/la coiffeuse, l'esthéticien(ne), le formateur/la formatrice, l'ingénieur(e), le/la manucure, le masseur/la masseuse, le/la secrétaire, le tatoueur/la tatoueuse.</p>
+        <p><strong>Le CV :</strong> les activités extra-professionnelles = les centres d'intérêt · la compétence · le curriculum vitae · l'annonce = l'offre d'emploi · le/la candidat(e) · l'entretien d'embauche · le parcours · la recherche d'emploi · le recrutement.</p>
+        <p><strong>Rubriques du CV :</strong> formation – expériences professionnelles – compétences – centres d'intérêt.</p>
+        <h3>Expressions imagées liées aux animaux</h3>
+        <ul class="tight">
+          <li><strong>Se coucher avec les poules</strong> → dormir tôt</li>
+          <li><strong>Poser un lapin</strong> → ne pas aller à un rendez-vous</li>
+          <li><strong>Avancer comme une tortue</strong> → être très lent(e)</li>
+          <li><strong>Troquer (un métier)</strong> → échanger</li>
+          <li><strong>Mettre un terme à sa carrière</strong> → arrêter sa carrière</li>
+        </ul>
+      </div>
+
+      <div class="exercise">
+        <h3>Quiz — Le monde du travail</h3>
+        <div id="travail-ex1">
+          <div class="qcm-item" data-answer="b">
+            <p>1. Une personne qui travaille pour elle-même est…</p>
+            <label><input type="radio" name="tr1" value="a"> salarié(e)</label>
+            <label><input type="radio" name="tr1" value="b"> travailleur/-euse indépendant(e)</label>
+            <label><input type="radio" name="tr1" value="c"> stagiaire</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>2. « Poser un lapin » signifie…</p>
+            <label><input type="radio" name="tr2" value="a"> dormir tôt</label>
+            <label><input type="radio" name="tr2" value="b"> ne pas aller à un rendez-vous</label>
+            <label><input type="radio" name="tr2" value="c"> être très lent</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>3. « Se coucher avec les poules » signifie…</p>
+            <label><input type="radio" name="tr3" value="a"> dormir tôt</label>
+            <label><input type="radio" name="tr3" value="b"> être en retard</label>
+            <label><input type="radio" name="tr3" value="c"> manger tôt</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>4. « Avancer comme une tortue » signifie…</p>
+            <label><input type="radio" name="tr4" value="a"> être rapide</label>
+            <label><input type="radio" name="tr4" value="b"> être très lent</label>
+            <label><input type="radio" name="tr4" value="c"> être en retard</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>5. Quelle rubrique du CV liste les loisirs ?</p>
+            <label><input type="radio" name="tr5" value="a"> formation</label>
+            <label><input type="radio" name="tr5" value="b"> compétences</label>
+            <label><input type="radio" name="tr5" value="c"> centres d'intérêt</label>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 2 — Trouve l'intrus dans chaque liste</h3>
+        <p style="font-size:.85rem;">Un mot ne va pas avec les autres : ¿cuál es el intruso en cada grupo?</p>
+        <div id="travail-ex2">
+          <div class="qcm-item" data-answer="c">
+            <p>a. la candidate – le CV – le matériel – l'entretien</p>
+            <label><input type="radio" name="int1" value="a"> la candidate</label>
+            <label><input type="radio" name="int1" value="b"> le CV</label>
+            <label><input type="radio" name="int1" value="c"> le matériel</label>
+            <label><input type="radio" name="int1" value="d"> l'entretien</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>b. la restauration – le formateur – le marketing – le sport</p>
+            <label><input type="radio" name="int2" value="a"> la restauration</label>
+            <label><input type="radio" name="int2" value="b"> le formateur</label>
+            <label><input type="radio" name="int2" value="c"> le marketing</label>
+            <label><input type="radio" name="int2" value="d"> le sport</label>
+          </div>
+          <div class="qcm-item" data-answer="d">
+            <p>c. les centres d'intérêt – l'expérience – les compétences – le nettoyage</p>
+            <label><input type="radio" name="int3" value="a"> les centres d'intérêt</label>
+            <label><input type="radio" name="int3" value="b"> l'expérience</label>
+            <label><input type="radio" name="int3" value="c"> les compétences</label>
+            <label><input type="radio" name="int3" value="d"> le nettoyage</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>d. la tatoueuse – le parcours – la cheffe d'entreprise – le secrétaire</p>
+            <label><input type="radio" name="int4" value="a"> la tatoueuse</label>
+            <label><input type="radio" name="int4" value="b"> le parcours</label>
+            <label><input type="radio" name="int4" value="c"> la cheffe d'entreprise</label>
+            <label><input type="radio" name="int4" value="d"> le secrétaire</label>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 3 — Le changement de métier (reconversion professionnelle)</h3>
+        <div id="travail-ex3">
+          <div class="qcm-item" data-answer="b">
+            <p>1. « Ils ont troqué leur job » signifie qu'ils l'ont…</p>
+            <label><input type="radio" name="rec1" value="a"> acheté</label>
+            <label><input type="radio" name="rec1" value="b"> échangé</label>
+            <label><input type="radio" name="rec1" value="c"> créé</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>2. « Mettre un terme à sa carrière » signifie…</p>
+            <label><input type="radio" name="rec2" value="a"> continuer sa carrière</label>
+            <label><input type="radio" name="rec2" value="b"> arrêter sa carrière</label>
+            <label><input type="radio" name="rec2" value="c"> changer de bureau</label>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPRESIONES ===================== -->
+  <section id="expresiones" class="tab-panel">
+    <div class="card">
+      <h2>Expressions fonctionnelles</h2>
+      <h3>Pour remercier</h3>
+      <p class="ex-fr">Je vous remercie pour tout ce que vous m'avez apporté. / Merci pour votre enseignement. / Je vous dis merci.</p>
+      <h3>Pour écrire un message formel</h3>
+      <p class="ex-fr">Madame, / Monsieur, · Je voudrais + infinitif · Je me demande comment… · Acceptez-vous de + infinitif ? · Pouvez-vous + infinitif ? · Merci d'avance. · Bien à vous, / Bien cordialement,</p>
+      <h3>Pour exprimer une évidence</h3>
+      <p class="ex-fr">Évidemment ! / C'est sûr. / C'est évident. / C'est certain.</p>
+      <h3>Pour parler de ses projets professionnels</h3>
+      <p class="ex-fr">Je vais mettre un terme à ma carrière pour devenir… / Je vais devoir me former et obtenir un diplôme de… / Ce qui me plaît dans ce métier, c'est…</p>
+    </div>
+
+    <div class="card">
+      <h2>Exemple — Lettre de remerciement formelle</h2>
+      <p>Estructura típica: fórmula de saludo → cuerpo del mensaje (agradecimiento + razón) → fórmula de despedida.</p>
+      <div class="letter-card">Cher Monsieur Roux,
+
+Au collège, vous avoir été comme professeur a été un grand bonheur. Vous m'avez donné la motivation et le courage de continuer jusqu'au bout. Je vous remercie pour tout ce que vous m'avez apporté.
+
+Bien à vous,
+Léo Redoux</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Ejercicio 1 — Complète les expressions</h3>
+      <ol id="expr-ex1">
+        <li>« Je vous <input type="text" class="gap" data-answer="remercie"> pour tout ce que vous m'avez apporté. »</li>
+        <li>Pour commencer une lettre formelle sans connaître le nom du destinataire : « <input type="text" class="gap" data-answer="madame|monsieur" style="width:140px">, »</li>
+        <li>Pour terminer une lettre formelle : « Bien à <input type="text" class="gap" data-answer="vous">, »</li>
+        <li>« <input type="text" class="gap" data-answer="je vais" style="width:120px"> mettre un terme à ma carrière pour devenir formateur. »</li>
+        <li>Pour demander poliment dans un mail : « <input type="text" class="gap" data-answer="pouvez-vous" style="width:150px"> m'envoyer plus d'informations ? »</li>
+      </ol>
+      <button class="check-btn">Cargar respuestas</button>
+      <div class="result"></div>
+    </div>
+
+    <div class="exercise">
+      <h3>Ejercicio 2 — Quiz : choisis la bonne expression</h3>
+      <div id="expr-ex2">
+        <div class="qcm-item" data-answer="b">
+          <p>1. Pour exprimer une évidence, on dit :</p>
+          <label><input type="radio" name="ex1" value="a"> Peut-être</label>
+          <label><input type="radio" name="ex1" value="b"> Évidemment !</label>
+          <label><input type="radio" name="ex1" value="c"> Je ne sais pas</label>
+        </div>
+        <div class="qcm-item" data-answer="a">
+          <p>2. Formule de politesse pour clôturer une lettre formelle :</p>
+          <label><input type="radio" name="ex2" value="a"> Bien à vous,</label>
+          <label><input type="radio" name="ex2" value="b"> À plus,</label>
+          <label><input type="radio" name="ex2" value="c"> Salut,</label>
+        </div>
+        <div class="qcm-item" data-answer="c">
+          <p>3. « Ce qui me plaît dans ce métier, … » complète correctement avec :</p>
+          <label><input type="radio" name="ex3" value="a"> c'est que je pense</label>
+          <label><input type="radio" name="ex3" value="b"> qui est</label>
+          <label><input type="radio" name="ex3" value="c"> c'est…</label>
+        </div>
+      </div>
+      <button class="check-btn">Cargar respuestas</button>
+      <div class="result"></div>
+    </div>
+
+    <div class="exercise">
+      <h3>Ejercicio 3 — Compréhension de la lettre à Monsieur Roux</h3>
+      <p style="font-size:.85rem;">Relis la lettre de l'encadré ci-dessus et réponds.</p>
+      <div id="expr-ex3">
+        <div class="qcm-item" data-answer="b">
+          <p>1. Qui écrit cette lettre ?</p>
+          <label><input type="radio" name="l1" value="a"> Un parent d'élève</label>
+          <label><input type="radio" name="l1" value="b"> Un ancien élève</label>
+          <label><input type="radio" name="l1" value="c"> Un collègue professeur</label>
+        </div>
+        <div class="qcm-item" data-answer="a">
+          <p>2. Que remercie Léo dans sa lettre ?</p>
+          <label><input type="radio" name="l2" value="a"> La motivation et le courage donnés par le professeur</label>
+          <label><input type="radio" name="l2" value="b"> Un cadeau reçu</label>
+          <label><input type="radio" name="l2" value="c"> Une bonne note à l'examen</label>
+        </div>
+        <div class="qcm-item" data-answer="c">
+          <p>3. Quelle formule Léo utilise-t-il pour clôturer sa lettre ?</p>
+          <label><input type="radio" name="l3" value="a"> Merci d'avance</label>
+          <label><input type="radio" name="l3" value="b"> Cordialement</label>
+          <label><input type="radio" name="l3" value="c"> Bien à vous</label>
+        </div>
+      </div>
+      <button class="check-btn">Cargar respuestas</button>
+      <div class="result"></div>
+    </div>
+  </section>
+
+  <!-- ===================== FONETICA ===================== -->
+  <section id="fonetica" class="tab-panel">
+    <div class="card">
+      <h2>Phonie-graphie — Les sons [ø], [o], [u]</h2>
+      <table class="gram">
+        <tr><th>Son</th><th>Exemple</th><th>Graphies possibles</th></tr>
+        <tr><td>[ø]</td><td>bleu</td><td>eu, œu</td></tr>
+        <tr><td>[o]</td><td>mot</td><td>o, au, eau</td></tr>
+        <tr><td>[u]</td><td>cours</td><td>ou, où</td></tr>
+      </table>
+      <div class="note">💡 Práctica de lectura: ve a la pestaña <strong>Expresiones</strong> y lee en voz alta la carta « Cher Monsieur Roux » prestando atención a los sonidos [ø], [o] y [u].</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Ejercicio 1 — Quel son entend-on ?</h3>
+      <div id="fon-ex1">
+        <div class="qcm-item" data-answer="b">
+          <p>1. chapeau</p>
+          <label><input type="radio" name="f1" value="a"> [ø]</label>
+          <label><input type="radio" name="f1" value="b"> [o]</label>
+          <label><input type="radio" name="f1" value="c"> [u]</label>
+        </div>
+        <div class="qcm-item" data-answer="a">
+          <p>2. peu</p>
+          <label><input type="radio" name="f2" value="a"> [ø]</label>
+          <label><input type="radio" name="f2" value="b"> [o]</label>
+          <label><input type="radio" name="f2" value="c"> [u]</label>
+        </div>
+        <div class="qcm-item" data-answer="c">
+          <p>3. où</p>
+          <label><input type="radio" name="f3" value="a"> [ø]</label>
+          <label><input type="radio" name="f3" value="b"> [o]</label>
+          <label><input type="radio" name="f3" value="c"> [u]</label>
+        </div>
+        <div class="qcm-item" data-answer="a">
+          <p>4. jeu</p>
+          <label><input type="radio" name="f4" value="a"> [ø]</label>
+          <label><input type="radio" name="f4" value="b"> [o]</label>
+          <label><input type="radio" name="f4" value="c"> [u]</label>
+        </div>
+        <div class="qcm-item" data-answer="c">
+          <p>5. vous</p>
+          <label><input type="radio" name="f5" value="a"> [ø]</label>
+          <label><input type="radio" name="f5" value="b"> [o]</label>
+          <label><input type="radio" name="f5" value="c"> [u]</label>
+        </div>
+      </div>
+      <button class="check-btn">Cargar respuestas</button>
+      <div class="result"></div>
+    </div>
+
+    <div class="exercise">
+      <h3>Ejercicio 2 — Quelle graphie retrouve-t-on dans ce mot ?</h3>
+      <ol id="fon-ex2">
+        <li>bleu → son [ø], graphie : <input type="text" class="gap" data-answer="eu"></li>
+        <li>chapeau → son [o], graphie : <input type="text" class="gap" data-answer="eau"></li>
+        <li>où → son [u], graphie : <input type="text" class="gap" data-answer="où"></li>
+        <li>mot → son [o], graphie : <input type="text" class="gap" data-answer="o"></li>
+        <li>cours → son [u], graphie : <input type="text" class="gap" data-answer="ou"></li>
+      </ol>
+      <button class="check-btn">Cargar respuestas</button>
+      <div class="result"></div>
+    </div>
+
+    <div class="exercise">
+      <h3>Ejercicio 3 — Repère le son dans la phrase</h3>
+      <div id="fon-ex3">
+        <div class="qcm-item" data-answer="c">
+          <p>a. « Ma sœur veut se perfectionner et rechercher une entreprise qui peut l'accepter en stage. » Quel mot NE contient PAS le son [ø] ?</p>
+          <label><input type="radio" name="g1" value="a"> sœur</label>
+          <label><input type="radio" name="g1" value="b"> peut</label>
+          <label><input type="radio" name="g1" value="c"> stage</label>
+        </div>
+        <div class="qcm-item" data-answer="b">
+          <p>b. « Pour développer son réseau professionnel, il faut travailler dans un coworking. » Quel mot contient le son [o] ?</p>
+          <label><input type="radio" name="g2" value="a"> pour</label>
+          <label><input type="radio" name="g2" value="b"> réseau</label>
+          <label><input type="radio" name="g2" value="c"> travailler</label>
+        </div>
+        <div class="qcm-item" data-answer="a">
+          <p>c. « Je vous remercie de m'avoir dit où chercher pour trouver du travail. » Quel mot contient le son [u] ?</p>
+          <label><input type="radio" name="g3" value="a"> vous</label>
+          <label><input type="radio" name="g3" value="b"> avoir</label>
+          <label><input type="radio" name="g3" value="c"> remercie</label>
+        </div>
+      </div>
+      <button class="check-btn">Cargar respuestas</button>
+      <div class="result"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CULTURA ===================== -->
+  <section id="cultura" class="tab-panel">
+    <div class="card">
+      <h2>Espaces de coworking — « Le Salon Partagé »</h2>
+      <p>En Martinique, des espaces de coworking comme <strong>« Le Salon Partagé »</strong> ou <strong>Blue Working</strong> permettent aux travailleurs indépendants et aux entrepreneurs de partager un même lieu de travail (le local, le matériel) plutôt que de rester isolés chez eux.</p>
+      <p>En español: son <em>oficinas compartidas</em> donde freelances y pequeñas empresas alquilan un puesto de trabajo con conexión, salas de reunión y ambiente profesional, pagando una tarifa (le tarif) por el uso del espacio.</p>
+    </div>
+
+    <div class="card">
+      <h2>Nouveau métier, nouvelle vie — La reconversion professionnelle</h2>
+      <p>Cambiar de profesión a mitad de la vida laboral es un tema recurrente en francés. Algunas personas <strong>troquent</strong> (échangent) leur métier pour réaliser un rêve d'enfant, travailler avec leurs mains, gagner plus d'argent ou passer plus de temps en famille. On dit aussi qu'elles <strong>mettent un terme à leur carrière</strong> pour en commencer une nouvelle.</p>
+      <p style="font-size:.85rem;"><strong>Production orale (reflexión, sin corrección automática):</strong> Pensez-vous qu'on peut faire le même métier toute sa vie ? Avez-vous déjà eu envie de vous reconvertir ou de vous réorienter ?</p>
+    </div>
+
+    <div class="card">
+      <h2>Le CV : des usages différents selon les pays</h2>
+      <table class="gram">
+        <tr><th>Pays</th><th>Particularité du CV</th></tr>
+        <tr><td>Québec</td><td>On ne met <strong>pas</strong> d'informations personnelles : âge, état civil, photo.</td></tr>
+        <tr><td>Suisse</td><td>On détaille <strong>chaque expérience très précisément</strong> : entreprise, lieu, dates, fonctions, réalisations.</td></tr>
+      </table>
+    </div>
+
+    <div class="exercise">
+      <h3>Ejercicio — Le CV selon les pays</h3>
+      <div id="cult-ex1">
+        <div class="qcm-item" data-answer="a">
+          <p>1. Sur un CV au Québec, on évite de mettre…</p>
+          <label><input type="radio" name="cu1" value="a"> la photo et l'âge</label>
+          <label><input type="radio" name="cu1" value="b"> le nom</label>
+          <label><input type="radio" name="cu1" value="c"> les compétences</label>
+        </div>
+        <div class="qcm-item" data-answer="b">
+          <p>2. En Suisse, pour chaque expérience professionnelle, on détaille…</p>
+          <label><input type="radio" name="cu2" value="a"> uniquement les diplômes obtenus</label>
+          <label><input type="radio" name="cu2" value="b"> l'entreprise, le lieu, les dates, les fonctions et les réalisations</label>
+          <label><input type="radio" name="cu2" value="c"> seulement le nom du poste</label>
+        </div>
+      </div>
+      <button class="check-btn">Cargar respuestas</button>
+      <div class="result"></div>
+    </div>
+
+    <div class="card">
+      <h2>Premier contact professionnel (réseaux sociaux)</h2>
+      <p>Avant d'écrire un premier message professionnel (type LinkedIn) à quelqu'un que vous ne connaissez pas, il est conseillé de : vérifier son profil et ses compétences, expliquer clairement pourquoi vous le/la contactez, et utiliser une formule de politesse adaptée (ver pestaña <strong>Expresiones</strong> → « Pour écrire un message formel »).</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="global-score">Puntuación total: 0/0</div>
+
+<script>
+(function(){
+  // ---------- Tabs ----------
+  document.querySelectorAll('nav.main-tabs button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('nav.main-tabs button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('nav.sub-tabs').forEach(nav=>{
+    nav.querySelectorAll('button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+        nav.parentElement.querySelectorAll('.sub-panel').forEach(p=>p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.subtab).classList.add('active');
+      });
+    });
+  });
+
+  // ---------- Scoring ----------
+  var scores = {}; // key: exercise container id/index -> {correct, total}
+  var exCounter = 0;
+
+  function normalize(s){
+    return s.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+  }
+
+  function updateGlobalScore(){
+    var correct = 0, total = 0;
+    Object.keys(scores).forEach(k=>{
+      correct += scores[k].correct;
+      total += scores[k].total;
+    });
+    document.getElementById('global-score').textContent = 'Puntuación total: ' + correct + '/' + total;
+  }
+
+  document.querySelectorAll('.exercise').forEach(function(exercise){
+    var exId = 'ex' + (exCounter++);
+    var btn = exercise.querySelector('.check-btn');
+    var resultDiv = exercise.querySelector('.result');
+
+    btn.addEventListener('click', function(){
+      var correct = 0, total = 0;
+
+      // Text-gap items
+      exercise.querySelectorAll('input[type="text"][data-answer]').forEach(function(input){
+        total++;
+        var accepted = input.dataset.answer.split('|').map(normalize);
+        var userVal = normalize(input.value);
+        var isCorrect = accepted.indexOf(userVal) !== -1;
+        input.classList.remove('correct', 'incorrect');
+        input.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+        var oldFb = input.nextElementSibling;
+        if(oldFb && oldFb.classList.contains('feedback')) oldFb.remove();
+        var fb = document.createElement('span');
+        fb.className = 'feedback';
+        input.insertAdjacentElement('afterend', fb);
+        if(isCorrect){
+          fb.textContent = '✓';
+          fb.className = 'feedback correct';
+        } else {
+          fb.textContent = '✗ (' + input.dataset.answer.split('|')[0] + ')';
+          fb.className = 'feedback incorrect';
+        }
+        if(isCorrect) correct++;
+      });
+
+      // Select (matching) items
+      exercise.querySelectorAll('select[data-answer]').forEach(function(sel){
+        total++;
+        var isCorrect = sel.value !== '' && sel.value === sel.dataset.answer;
+        sel.classList.remove('correct', 'incorrect');
+        sel.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+        var oldFb = sel.nextElementSibling;
+        if(oldFb && oldFb.classList.contains('feedback')) oldFb.remove();
+        var fb = document.createElement('span');
+        fb.className = 'feedback';
+        sel.insertAdjacentElement('afterend', fb);
+        if(isCorrect){
+          fb.textContent = '✓';
+          fb.className = 'feedback correct';
+        } else {
+          var correctOption = sel.querySelector('option[value="' + sel.dataset.answer + '"]');
+          fb.textContent = '✗ (' + (correctOption ? correctOption.textContent : sel.dataset.answer) + ')';
+          fb.className = 'feedback incorrect';
+        }
+        if(isCorrect) correct++;
+      });
+
+      // QCM items
+      exercise.querySelectorAll('.qcm-item[data-answer]').forEach(function(item){
+        total++;
+        var checked = item.querySelector('input[type="radio"]:checked');
+        var isCorrect = checked && checked.value === item.dataset.answer;
+        item.classList.remove('correct', 'incorrect');
+        item.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+        var old = item.querySelector('.feedback');
+        if(old) old.remove();
+        var fb = document.createElement('span');
+        fb.className = 'feedback ' + (isCorrect ? 'correct' : 'incorrect');
+        if(isCorrect){
+          fb.textContent = '✓ Correct';
+        } else {
+          var correctLabel = item.querySelector('input[value="' + item.dataset.answer + '"]');
+          var labelText = correctLabel ? correctLabel.parentElement.textContent.trim() : item.dataset.answer;
+          fb.textContent = '✗ Réponse : ' + labelText;
+        }
+        item.querySelector('p').insertAdjacentElement('afterend', fb);
+        if(isCorrect) correct++;
+      });
+
+      scores[exId] = {correct: correct, total: total};
+      var pct = total ? Math.round((correct/total)*100) : 0;
+      resultDiv.textContent = 'Puntuación: ' + correct + '/' + total + ' (' + pct + '%)';
+      resultDiv.className = 'result ' + (pct >= 80 ? 'ok' : pct >= 50 ? 'mid' : 'low');
+
+      updateGlobalScore();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
