@@ -232,6 +232,7 @@
   <button data-tab="expresiones">💬 Expresiones</button>
   <button data-tab="fonetica">🔊 Fonética</button>
   <button data-tab="cultura">🌍 Culture</button>
+  <button data-tab="conjugaison">🔤 Conjugaison</button>
 </nav>
 
 <main>
@@ -1006,6 +1007,548 @@ Léo Redoux</div>
     <div class="card">
       <h2>Premier contact professionnel (réseaux sociaux)</h2>
       <p>Avant d'écrire un premier message professionnel (type LinkedIn) à quelqu'un que vous ne connaissez pas, il est conseillé de : vérifier son profil et ses compétences, expliquer clairement pourquoi vous le/la contactez, et utiliser une formule de politesse adaptée (ver pestaña <strong>Expresiones</strong> → « Pour écrire un message formel »).</p>
+    </div>
+  </section>
+
+  <!-- ===================== CONJUGAISON (module aparte, fuera de l'Unité 11) ===================== -->
+  <section id="conjugaison" class="tab-panel">
+    <div class="card">
+      <h2>Módulo de conjugación (A2/B1)</h2>
+      <p>Este módulo es independiente de la Unité 11. Está basado en tus tablas de conjugación de clase (imparfait, passé composé, futur simple, conditionnel, futur proche, passé récent, subjonctif présent e impératif + pronoms) y añade práctica extra con los verbos más comunes del francés (être, avoir, aller, faire, pouvoir, vouloir, devoir, venir, prendre, voir, dire, savoir, boire...).</p>
+    </div>
+
+    <nav class="sub-tabs">
+      <button data-subtab="conj-temps" class="active">Temps de base</button>
+      <button data-subtab="conj-pron">Pronoms (le/la/les, y, en)</button>
+      <button data-subtab="conj-subj">Subjonctif présent</button>
+      <button data-subtab="conj-imper">Impératif + pronoms</button>
+    </nav>
+
+    <!-- TEMPS DE BASE -->
+    <div id="conj-temps" class="sub-panel active">
+      <div class="card">
+        <h2>Formation des temps</h2>
+        <table class="gram">
+          <tr><th>Temps</th><th>Formation</th></tr>
+          <tr><td>Imparfait</td><td>radical de « nous » au présent (sans -ons) + -ais, -ais, -ait, -ions, -iez, -aient</td></tr>
+          <tr><td>Passé composé</td><td><strong>avoir</strong> ou <strong>être</strong> (au présent) + participe passé. Les verbes pronominaux et les verbes de la liste « Dr &amp; Mrs Vandertramp » (aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, passer…) se conjuguent avec <strong>être</strong> → le participe s'accorde avec le sujet (ou le pronom réfléchi).</td></tr>
+          <tr><td>Futur simple</td><td>infinitif (ou radical irrégulier) + -ai, -as, -a, -ons, -ez, -ont</td></tr>
+          <tr><td>Conditionnel présent</td><td>même radical que le futur + -ais, -ais, -ait, -ions, -iez, -aient</td></tr>
+          <tr><td>Futur proche</td><td><strong>aller</strong> (au présent) + infinitif. Le pronom complément se place juste avant l'infinitif : <span class="ex-fr">Je vais m'y habituer.</span></td></tr>
+          <tr><td>Passé récent</td><td><strong>venir de</strong> (au présent) + infinitif : <span class="ex-fr">Je viens de les perdre.</span></td></tr>
+        </table>
+        <h3>Radicaux irréguliers du futur / conditionnel</h3>
+        <table class="gram">
+          <tr><th>Verbe</th><th>Radical</th><th>Futur (je)</th></tr>
+          <tr><td>être</td><td>ser-</td><td>je serai</td></tr>
+          <tr><td>avoir</td><td>aur-</td><td>j'aurai</td></tr>
+          <tr><td>aller</td><td>ir-</td><td>j'irai</td></tr>
+          <tr><td>faire</td><td>fer-</td><td>je ferai</td></tr>
+          <tr><td>pouvoir</td><td>pourr-</td><td>je pourrai</td></tr>
+          <tr><td>vouloir</td><td>voudr-</td><td>je voudrai</td></tr>
+          <tr><td>devoir</td><td>devr-</td><td>je devrai</td></tr>
+          <tr><td>venir</td><td>viendr-</td><td>je viendrai</td></tr>
+          <tr><td>voir</td><td>verr-</td><td>je verrai</td></tr>
+          <tr><td>savoir</td><td>saur-</td><td>je saurai</td></tr>
+        </table>
+        <h3>Verbes irréguliers au présent (radical de base)</h3>
+        <table class="gram">
+          <tr><th>Verbe</th><th>je</th><th>tu</th><th>il/elle</th><th>nous</th><th>vous</th><th>ils/elles</th></tr>
+          <tr><td>être</td><td>suis</td><td>es</td><td>est</td><td>sommes</td><td>êtes</td><td>sont</td></tr>
+          <tr><td>avoir</td><td>ai</td><td>as</td><td>a</td><td>avons</td><td>avez</td><td>ont</td></tr>
+          <tr><td>aller</td><td>vais</td><td>vas</td><td>va</td><td>allons</td><td>allez</td><td>vont</td></tr>
+          <tr><td>faire</td><td>fais</td><td>fais</td><td>fait</td><td>faisons</td><td>faites</td><td>font</td></tr>
+          <tr><td>pouvoir</td><td>peux</td><td>peux</td><td>peut</td><td>pouvons</td><td>pouvez</td><td>peuvent</td></tr>
+          <tr><td>vouloir</td><td>veux</td><td>veux</td><td>veut</td><td>voulons</td><td>voulez</td><td>veulent</td></tr>
+          <tr><td>devoir</td><td>dois</td><td>dois</td><td>doit</td><td>devons</td><td>devez</td><td>doivent</td></tr>
+          <tr><td>venir</td><td>viens</td><td>viens</td><td>vient</td><td>venons</td><td>venez</td><td>viennent</td></tr>
+          <tr><td>prendre</td><td>prends</td><td>prends</td><td>prend</td><td>prenons</td><td>prenez</td><td>prennent</td></tr>
+          <tr><td>voir</td><td>vois</td><td>vois</td><td>voit</td><td>voyons</td><td>voyez</td><td>voient</td></tr>
+          <tr><td>dire</td><td>dis</td><td>dis</td><td>dit</td><td>disons</td><td>dites</td><td>disent</td></tr>
+          <tr><td>savoir</td><td>sais</td><td>sais</td><td>sait</td><td>savons</td><td>savez</td><td>savent</td></tr>
+          <tr><td>boire</td><td>bois</td><td>bois</td><td>boit</td><td>buvons</td><td>buvez</td><td>boivent</td></tr>
+          <tr><td>mettre</td><td>mets</td><td>mets</td><td>met</td><td>mettons</td><td>mettez</td><td>mettent</td></tr>
+          <tr><td>courir</td><td>cours</td><td>cours</td><td>court</td><td>courons</td><td>courez</td><td>courent</td></tr>
+        </table>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 1 — Imparfait : coudre / atterrir / découvrir</h3>
+        <p style="font-size:.85rem;"><span class="ex-fr">Coudre la robe</span> (COD → la) · <span class="ex-fr">atterrir</span> · <span class="ex-fr">découvrir</span></p>
+        <ol id="cj-imp1">
+          <li>je (coudre la robe) → <input type="text" class="gap" data-answer="la cousais" style="width:130px"></li>
+          <li>tu (coudre la robe) → <input type="text" class="gap" data-answer="la cousais" style="width:130px"></li>
+          <li>il, elle (coudre la robe) → <input type="text" class="gap" data-answer="la cousait" style="width:130px"></li>
+          <li>nous (coudre la robe) → <input type="text" class="gap" data-answer="la cousions" style="width:130px"></li>
+          <li>vous (coudre la robe) → <input type="text" class="gap" data-answer="la cousiez" style="width:130px"></li>
+          <li>ils, elles (coudre la robe) → <input type="text" class="gap" data-answer="la cousaient" style="width:130px"></li>
+          <li>je (atterrir) → <input type="text" class="gap" data-answer="atterrissais" style="width:150px"></li>
+          <li>nous (atterrir) → <input type="text" class="gap" data-answer="atterrissions" style="width:150px"></li>
+          <li>ils, elles (atterrir) → <input type="text" class="gap" data-answer="atterrissaient" style="width:150px"></li>
+          <li>je (découvrir) → <input type="text" class="gap" data-answer="découvrais" style="width:150px"></li>
+          <li>vous (découvrir) → <input type="text" class="gap" data-answer="découvriez" style="width:150px"></li>
+          <li>ils, elles (découvrir) → <input type="text" class="gap" data-answer="découvraient" style="width:150px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 2 — Passé composé : se renseigner (réfléchi) / ne pas comprendre les autres langues</h3>
+        <ol id="cj-pc1">
+          <li>je (se renseigner) → <input type="text" class="gap" data-answer="me suis renseigné|me suis renseignée" style="width:190px"></li>
+          <li>tu (se renseigner) → <input type="text" class="gap" data-answer="t'es renseigné|t'es renseignée" style="width:190px"></li>
+          <li>il, elle (se renseigner) → <input type="text" class="gap" data-answer="s'est renseigné|s'est renseignée" style="width:190px"></li>
+          <li>nous (se renseigner) → <input type="text" class="gap" data-answer="nous sommes renseignés|nous sommes renseignées" style="width:220px"></li>
+          <li>vous (se renseigner) → <input type="text" class="gap" data-answer="vous êtes renseigné|vous êtes renseignée|vous êtes renseignés|vous êtes renseignées" style="width:220px"></li>
+          <li>ils, elles (se renseigner) → <input type="text" class="gap" data-answer="se sont renseignés|se sont renseignées" style="width:220px"></li>
+          <li>je (ne pas comprendre les autres langues) → <input type="text" class="gap" data-answer="ne les ai pas comprises" style="width:220px"></li>
+          <li>tu (ne pas comprendre les autres langues) → <input type="text" class="gap" data-answer="ne les as pas comprises" style="width:220px"></li>
+          <li>il, elle → <input type="text" class="gap" data-answer="ne les a pas comprises" style="width:220px"></li>
+          <li>nous → <input type="text" class="gap" data-answer="ne les avons pas comprises" style="width:220px"></li>
+          <li>vous → <input type="text" class="gap" data-answer="ne les avez pas comprises" style="width:220px"></li>
+          <li>ils, elles → <input type="text" class="gap" data-answer="ne les ont pas comprises" style="width:220px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 3 — Futur simple et Conditionnel présent : faire les réparations</h3>
+        <ol id="cj-fut1">
+          <li>je (futur) → <input type="text" class="gap" data-answer="les ferai" style="width:130px"></li>
+          <li>tu (futur) → <input type="text" class="gap" data-answer="les feras" style="width:130px"></li>
+          <li>il, elle (futur) → <input type="text" class="gap" data-answer="les fera" style="width:130px"></li>
+          <li>nous (futur) → <input type="text" class="gap" data-answer="les ferons" style="width:130px"></li>
+          <li>vous (futur) → <input type="text" class="gap" data-answer="les ferez" style="width:130px"></li>
+          <li>ils, elles (futur) → <input type="text" class="gap" data-answer="les feront" style="width:130px"></li>
+          <li>je (conditionnel) → <input type="text" class="gap" data-answer="les ferais" style="width:130px"></li>
+          <li>tu (conditionnel) → <input type="text" class="gap" data-answer="les ferais" style="width:130px"></li>
+          <li>il, elle (conditionnel) → <input type="text" class="gap" data-answer="les ferait" style="width:130px"></li>
+          <li>nous (conditionnel) → <input type="text" class="gap" data-answer="les ferions" style="width:130px"></li>
+          <li>vous (conditionnel) → <input type="text" class="gap" data-answer="les feriez" style="width:130px"></li>
+          <li>ils, elles (conditionnel) → <input type="text" class="gap" data-answer="les feraient" style="width:130px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 4 — Futur proche + pronom : s'habituer aux températures (y) / gagner la partie (la)</h3>
+        <ol id="cj-fp1">
+          <li>je (s'habituer, y) → <input type="text" class="gap" data-answer="vais m'y habituer" style="width:190px"></li>
+          <li>tu (s'habituer, y) → <input type="text" class="gap" data-answer="vas t'y habituer" style="width:190px"></li>
+          <li>il, elle (s'habituer, y) → <input type="text" class="gap" data-answer="va s'y habituer" style="width:190px"></li>
+          <li>nous (s'habituer, y) → <input type="text" class="gap" data-answer="allons nous y habituer" style="width:220px"></li>
+          <li>vous (s'habituer, y) → <input type="text" class="gap" data-answer="allez vous y habituer" style="width:220px"></li>
+          <li>ils, elles (s'habituer, y) → <input type="text" class="gap" data-answer="vont s'y habituer" style="width:190px"></li>
+          <li>je (gagner la partie) → <input type="text" class="gap" data-answer="vais la gagner" style="width:170px"></li>
+          <li>nous (gagner la partie) → <input type="text" class="gap" data-answer="allons la gagner" style="width:170px"></li>
+          <li>ils, elles (gagner la partie) → <input type="text" class="gap" data-answer="vont la gagner" style="width:170px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 5 — Passé récent négatif : ne pas venir de perdre les 16e de finale (les)</h3>
+        <ol id="cj-pr1">
+          <li>je → <input type="text" class="gap" data-answer="ne viens pas de les perdre" style="width:250px"></li>
+          <li>tu → <input type="text" class="gap" data-answer="ne viens pas de les perdre" style="width:250px"></li>
+          <li>il, elle → <input type="text" class="gap" data-answer="ne vient pas de les perdre" style="width:250px"></li>
+          <li>nous → <input type="text" class="gap" data-answer="ne venons pas de les perdre" style="width:250px"></li>
+          <li>vous → <input type="text" class="gap" data-answer="ne venez pas de les perdre" style="width:250px"></li>
+          <li>ils, elles → <input type="text" class="gap" data-answer="ne viennent pas de les perdre" style="width:250px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 6 — Verbes fréquents : futur simple (radical irrégulier)</h3>
+        <div id="cj-qcm1">
+          <div class="qcm-item" data-answer="b">
+            <p>1. être → futur (je) :</p>
+            <label><input type="radio" name="cj1" value="a"> je suis</label>
+            <label><input type="radio" name="cj1" value="b"> je serai</label>
+            <label><input type="radio" name="cj1" value="c"> j'étrai</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>2. avoir → futur (j') :</p>
+            <label><input type="radio" name="cj2" value="a"> j'aurai</label>
+            <label><input type="radio" name="cj2" value="b"> j'avrai</label>
+            <label><input type="radio" name="cj2" value="c"> j'aurais</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>3. aller → futur (j') :</p>
+            <label><input type="radio" name="cj3" value="a"> j'allerai</label>
+            <label><input type="radio" name="cj3" value="b"> je vais</label>
+            <label><input type="radio" name="cj3" value="c"> j'irai</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>4. pouvoir → futur (tu) :</p>
+            <label><input type="radio" name="cj4" value="a"> tu peuxras</label>
+            <label><input type="radio" name="cj4" value="b"> tu pourras</label>
+            <label><input type="radio" name="cj4" value="c"> tu pouvras</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>5. vouloir → futur (il) :</p>
+            <label><input type="radio" name="cj5" value="a"> il voudra</label>
+            <label><input type="radio" name="cj5" value="b"> il veudra</label>
+            <label><input type="radio" name="cj5" value="c"> il voulira</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>6. venir → futur (nous) :</p>
+            <label><input type="radio" name="cj6" value="a"> nous venirons</label>
+            <label><input type="radio" name="cj6" value="b"> nous vendrons</label>
+            <label><input type="radio" name="cj6" value="c"> nous viendrons</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>7. voir → futur (vous) :</p>
+            <label><input type="radio" name="cj7" value="a"> vous voirez</label>
+            <label><input type="radio" name="cj7" value="b"> vous verrez</label>
+            <label><input type="radio" name="cj7" value="c"> vous voyerez</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>8. savoir → futur (ils) :</p>
+            <label><input type="radio" name="cj8" value="a"> ils sauront</label>
+            <label><input type="radio" name="cj8" value="b"> ils savront</label>
+            <label><input type="radio" name="cj8" value="c"> ils sairont</label>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+    </div>
+
+    <!-- PRONOMS -->
+    <div id="conj-pron" class="sub-panel">
+      <div class="card">
+        <h2>Les pronoms compléments : le/la/les, y, en</h2>
+        <table class="gram">
+          <tr><th>Pronom</th><th>Remplace</th><th>Exemple</th></tr>
+          <tr><td><strong>le / la / les</strong></td><td>COD (nom précédé d'un article défini, mon/ma/mes…)</td><td><span class="ex-fr">Coudre la robe → la coudre</span></td></tr>
+          <tr><td><strong>y</strong></td><td>« à » + chose/lieu (jamais une personne)</td><td><span class="ex-fr">Atterrir à l'aéroport → y atterrir</span></td></tr>
+          <tr><td><strong>en</strong></td><td>« de » + chose/quantité</td><td><span class="ex-fr">Boire de l'eau → en boire</span></td></tr>
+        </table>
+        <div class="note">
+          <strong>Position du pronom :</strong>
+          <ul class="tight">
+            <li>Temps simples et composés : <strong>avant</strong> le verbe conjugué (ou avant l'auxiliaire). <span class="ex-fr">Je l'ai créé. / Je n'y suis pas allé.</span></li>
+            <li>Futur proche / passé récent : <strong>avant l'infinitif</strong>. <span class="ex-fr">Je vais m'y habituer. / Je viens d'en boire.</span></li>
+            <li>Impératif affirmatif : <strong>après</strong> le verbe, avec un trait d'union. <span class="ex-fr">Parles-en ! Vas-y !</span></li>
+            <li>Impératif négatif : <strong>avant</strong> le verbe, sans trait d'union. <span class="ex-fr">N'en parle pas.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 1 — Quel pronom remplace le complément souligné ?</h3>
+        <div id="cj-pron-qcm">
+          <div class="qcm-item" data-answer="b">
+            <p>1. Coudre <u>la robe</u></p>
+            <label><input type="radio" name="pn1" value="a"> le</label>
+            <label><input type="radio" name="pn1" value="b"> la</label>
+            <label><input type="radio" name="pn1" value="c"> les</label>
+            <label><input type="radio" name="pn1" value="d"> y</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>2. Comprendre <u>les autres langues</u></p>
+            <label><input type="radio" name="pn2" value="a"> le</label>
+            <label><input type="radio" name="pn2" value="b"> la</label>
+            <label><input type="radio" name="pn2" value="c"> les</label>
+            <label><input type="radio" name="pn2" value="d"> en</label>
+          </div>
+          <div class="qcm-item" data-answer="d">
+            <p>3. Atterrir <u>à l'aéroport de Genève</u></p>
+            <label><input type="radio" name="pn3" value="a"> le</label>
+            <label><input type="radio" name="pn3" value="b"> en</label>
+            <label><input type="radio" name="pn3" value="c"> les</label>
+            <label><input type="radio" name="pn3" value="d"> y</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>4. Faire <u>la réservation</u></p>
+            <label><input type="radio" name="pn4" value="a"> la</label>
+            <label><input type="radio" name="pn4" value="b"> le</label>
+            <label><input type="radio" name="pn4" value="c"> y</label>
+            <label><input type="radio" name="pn4" value="d"> en</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>5. Étudier <u>à l'université</u></p>
+            <label><input type="radio" name="pn5" value="a"> en</label>
+            <label><input type="radio" name="pn5" value="b"> la</label>
+            <label><input type="radio" name="pn5" value="c"> y</label>
+            <label><input type="radio" name="pn5" value="d"> les</label>
+          </div>
+          <div class="qcm-item" data-answer="d">
+            <p>6. Essayer <u>les nouvelles applis</u></p>
+            <label><input type="radio" name="pn6" value="a"> en</label>
+            <label><input type="radio" name="pn6" value="b"> y</label>
+            <label><input type="radio" name="pn6" value="c"> la</label>
+            <label><input type="radio" name="pn6" value="d"> les</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>7. Boire <u>de l'eau</u></p>
+            <label><input type="radio" name="pn7" value="a"> en</label>
+            <label><input type="radio" name="pn7" value="b"> y</label>
+            <label><input type="radio" name="pn7" value="c"> le</label>
+            <label><input type="radio" name="pn7" value="d"> la</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>8. Dormir <u>dans sa tanière</u></p>
+            <label><input type="radio" name="pn8" value="a"> en</label>
+            <label><input type="radio" name="pn8" value="b"> y</label>
+            <label><input type="radio" name="pn8" value="c"> les</label>
+            <label><input type="radio" name="pn8" value="d"> la</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>9. Ne plus discuter <u>de la défaite</u></p>
+            <label><input type="radio" name="pn9" value="a"> en</label>
+            <label><input type="radio" name="pn9" value="b"> y</label>
+            <label><input type="radio" name="pn9" value="c"> la</label>
+            <label><input type="radio" name="pn9" value="d"> les</label>
+          </div>
+          <div class="qcm-item" data-answer="d">
+            <p>10. Sauver <u>les espèces en danger</u></p>
+            <label><input type="radio" name="pn10" value="a"> en</label>
+            <label><input type="radio" name="pn10" value="b"> y</label>
+            <label><input type="radio" name="pn10" value="c"> la</label>
+            <label><input type="radio" name="pn10" value="d"> les</label>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 2 — Ne pas étudier à l'université (y) — imparfait et passé composé négatifs</h3>
+        <ol id="cj-pron-ex2">
+          <li>je (imparfait) → <input type="text" class="gap" data-answer="n'y étudiais pas" style="width:190px"></li>
+          <li>tu (imparfait) → <input type="text" class="gap" data-answer="n'y étudiais pas" style="width:190px"></li>
+          <li>il, elle (imparfait) → <input type="text" class="gap" data-answer="n'y étudiait pas" style="width:190px"></li>
+          <li>nous (imparfait) → <input type="text" class="gap" data-answer="n'y étudiions pas" style="width:190px"></li>
+          <li>vous (imparfait) → <input type="text" class="gap" data-answer="n'y étudiiez pas" style="width:190px"></li>
+          <li>ils, elles (imparfait) → <input type="text" class="gap" data-answer="n'y étudiaient pas" style="width:190px"></li>
+          <li>je (passé composé) → <input type="text" class="gap" data-answer="n'y ai pas étudié" style="width:190px"></li>
+          <li>nous (passé composé) → <input type="text" class="gap" data-answer="n'y avons pas étudié" style="width:210px"></li>
+          <li>ils, elles (passé composé) → <input type="text" class="gap" data-answer="n'y ont pas étudié" style="width:190px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 3 — Ne pas essayer les nouvelles applis (les) — passé composé négatif</h3>
+        <ol id="cj-pron-ex3">
+          <li>je → <input type="text" class="gap" data-answer="ne les ai pas essayées" style="width:220px"></li>
+          <li>tu → <input type="text" class="gap" data-answer="ne les as pas essayées" style="width:220px"></li>
+          <li>il, elle → <input type="text" class="gap" data-answer="ne les a pas essayées" style="width:220px"></li>
+          <li>nous → <input type="text" class="gap" data-answer="ne les avons pas essayées" style="width:220px"></li>
+          <li>vous → <input type="text" class="gap" data-answer="ne les avez pas essayées" style="width:220px"></li>
+          <li>ils, elles → <input type="text" class="gap" data-answer="ne les ont pas essayées" style="width:220px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 4 — Ne pas s'intéresser au foot (y) — conditionnel et passé composé négatifs</h3>
+        <ol id="cj-pron-ex4">
+          <li>je (conditionnel) → <input type="text" class="gap" data-answer="ne m'y intéresserais pas" style="width:230px"></li>
+          <li>tu (conditionnel) → <input type="text" class="gap" data-answer="ne t'y intéresserais pas" style="width:230px"></li>
+          <li>il, elle (conditionnel) → <input type="text" class="gap" data-answer="ne s'y intéresserait pas" style="width:230px"></li>
+          <li>nous (conditionnel) → <input type="text" class="gap" data-answer="ne nous y intéresserions pas" style="width:250px"></li>
+          <li>vous (conditionnel) → <input type="text" class="gap" data-answer="ne vous y intéresseriez pas" style="width:250px"></li>
+          <li>ils, elles (conditionnel) → <input type="text" class="gap" data-answer="ne s'y intéresseraient pas" style="width:230px"></li>
+          <li>je (passé composé) → <input type="text" class="gap" data-answer="ne m'y suis pas intéressé|ne m'y suis pas intéressée" style="width:250px"></li>
+          <li>nous (passé composé) → <input type="text" class="gap" data-answer="ne nous y sommes pas intéressés|ne nous y sommes pas intéressées" style="width:280px"></li>
+          <li>ils, elles (passé composé) → <input type="text" class="gap" data-answer="ne s'y sont pas intéressés|ne s'y sont pas intéressées" style="width:270px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+    </div>
+
+    <!-- SUBJONCTIF -->
+    <div id="conj-subj" class="sub-panel">
+      <div class="card">
+        <h2>Le subjonctif présent</h2>
+        <p><strong>Formation régulière :</strong> radical de « ils » au présent + -e, -es, -e, -ions, -iez, -ent (nous/vous prennent souvent le radical de l'imparfait s'il est différent).</p>
+        <p class="ex-fr">ils finissent → que je finisse, que tu finisses, qu'il finisse, que nous finissions, que vous finissiez, qu'ils finissent</p>
+        <table class="gram">
+          <tr><th>Verbe</th><th>que je</th><th>que tu</th><th>qu'il/elle</th><th>que nous</th><th>que vous</th><th>qu'ils/elles</th></tr>
+          <tr><td>être</td><td>sois</td><td>sois</td><td>soit</td><td>soyons</td><td>soyez</td><td>soient</td></tr>
+          <tr><td>avoir</td><td>aie</td><td>aies</td><td>ait</td><td>ayons</td><td>ayez</td><td>aient</td></tr>
+          <tr><td>aller</td><td>aille</td><td>ailles</td><td>aille</td><td>allions</td><td>alliez</td><td>aillent</td></tr>
+          <tr><td>faire</td><td>fasse</td><td>fasses</td><td>fasse</td><td>fassions</td><td>fassiez</td><td>fassent</td></tr>
+          <tr><td>pouvoir</td><td>puisse</td><td>puisses</td><td>puisse</td><td>puissions</td><td>puissiez</td><td>puissent</td></tr>
+          <tr><td>savoir</td><td>sache</td><td>saches</td><td>sache</td><td>sachions</td><td>sachiez</td><td>sachent</td></tr>
+          <tr><td>vouloir</td><td>veuille</td><td>veuilles</td><td>veuille</td><td>voulions</td><td>vouliez</td><td>veuillent</td></tr>
+        </table>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 1 — Subjonctif : ne pas se reconvertir / ne pas répondre / boire (en) / dormir (y)</h3>
+        <ol id="cj-subj-ex1">
+          <li>je (ne pas se reconvertir) → <input type="text" class="gap" data-answer="que je ne me reconvertisse pas" style="width:270px"></li>
+          <li>tu (ne pas se reconvertir) → <input type="text" class="gap" data-answer="que tu ne te reconvertisses pas" style="width:270px"></li>
+          <li>il, elle (ne pas se reconvertir) → <input type="text" class="gap" data-answer="qu'il ne se reconvertisse pas|qu'elle ne se reconvertisse pas" style="width:280px"></li>
+          <li>nous (ne pas se reconvertir) → <input type="text" class="gap" data-answer="que nous ne nous reconvertissions pas" style="width:300px"></li>
+          <li>vous (ne pas se reconvertir) → <input type="text" class="gap" data-answer="que vous ne vous reconvertissiez pas" style="width:300px"></li>
+          <li>ils, elles (ne pas se reconvertir) → <input type="text" class="gap" data-answer="qu'ils ne se reconvertissent pas|qu'elles ne se reconvertissent pas" style="width:300px"></li>
+          <li>je (ne pas répondre) → <input type="text" class="gap" data-answer="que je ne réponde pas" style="width:210px"></li>
+          <li>nous (ne pas répondre) → <input type="text" class="gap" data-answer="que nous ne répondions pas" style="width:230px"></li>
+          <li>ils, elles (ne pas répondre) → <input type="text" class="gap" data-answer="qu'ils ne répondent pas|qu'elles ne répondent pas" style="width:250px"></li>
+          <li>je (boire, en) → <input type="text" class="gap" data-answer="que j'en boive" style="width:170px"></li>
+          <li>nous (boire, en) → <input type="text" class="gap" data-answer="que nous en buvions" style="width:190px"></li>
+          <li>je (dormir, y) → <input type="text" class="gap" data-answer="que j'y dorme" style="width:170px"></li>
+          <li>vous (dormir, y) → <input type="text" class="gap" data-answer="que vous y dormiez" style="width:190px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 2 — Subjonctif : nourrir le chat (le) / sauver les espèces (les) / faire la bonne action (la)</h3>
+        <ol id="cj-subj-ex2">
+          <li>je (nourrir le chat) → <input type="text" class="gap" data-answer="que je le nourrisse" style="width:210px"></li>
+          <li>nous (nourrir le chat) → <input type="text" class="gap" data-answer="que nous le nourrissions" style="width:230px"></li>
+          <li>je (sauver les espèces) → <input type="text" class="gap" data-answer="que je les sauve" style="width:190px"></li>
+          <li>vous (sauver les espèces) → <input type="text" class="gap" data-answer="que vous les sauviez" style="width:210px"></li>
+          <li>je (faire la bonne action) → <input type="text" class="gap" data-answer="que je la fasse" style="width:190px"></li>
+          <li>ils, elles (faire la bonne action) → <input type="text" class="gap" data-answer="qu'ils la fassent|qu'elles la fassent" style="width:220px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 3 — Quiz : subjonctif des verbes irréguliers</h3>
+        <div id="cj-subj-qcm">
+          <div class="qcm-item" data-answer="b">
+            <p>1. être (que tu…) :</p>
+            <label><input type="radio" name="sj1" value="a"> que tu es</label>
+            <label><input type="radio" name="sj1" value="b"> que tu sois</label>
+            <label><input type="radio" name="sj1" value="c"> que tu soit</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>2. avoir (que j'…) :</p>
+            <label><input type="radio" name="sj2" value="a"> que j'ai</label>
+            <label><input type="radio" name="sj2" value="b"> que j'aie</label>
+            <label><input type="radio" name="sj2" value="c"> que j'avais</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>3. aller (qu'il…) :</p>
+            <label><input type="radio" name="sj3" value="a"> qu'il va</label>
+            <label><input type="radio" name="sj3" value="b"> qu'il aille</label>
+            <label><input type="radio" name="sj3" value="c"> qu'il ailles</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>4. pouvoir (que nous…) :</p>
+            <label><input type="radio" name="sj4" value="a"> que nous pouvions</label>
+            <label><input type="radio" name="sj4" value="b"> que nous pouvons</label>
+            <label><input type="radio" name="sj4" value="c"> que nous puissions</label>
+          </div>
+          <div class="qcm-item" data-answer="b">
+            <p>5. savoir (que vous…) :</p>
+            <label><input type="radio" name="sj5" value="a"> que vous saviez</label>
+            <label><input type="radio" name="sj5" value="b"> que vous sachiez</label>
+            <label><input type="radio" name="sj5" value="c"> que vous savez</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>6. vouloir (qu'ils…) :</p>
+            <label><input type="radio" name="sj6" value="a"> qu'ils voulaient</label>
+            <label><input type="radio" name="sj6" value="b"> qu'ils veulent</label>
+            <label><input type="radio" name="sj6" value="c"> qu'ils veuillent</label>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+    </div>
+
+    <!-- IMPERATIF -->
+    <div id="conj-imper" class="sub-panel">
+      <div class="card">
+        <h2>L'impératif et les pronoms</h2>
+        <p>L'impératif n'a que 3 formes : <strong>tu, nous, vous</strong> (sans le sujet).</p>
+        <div class="note">
+          <ul class="tight">
+            <li>Les verbes en <strong>-er</strong> perdent le -s final à la forme « tu » (<span class="ex-fr">tu parles → Parle !</span>), <strong>sauf</strong> devant « y » ou « en », où le -s revient pour la liaison : <span class="ex-fr">Vas-y ! Parles-en !</span></li>
+            <li><strong>Affirmatif</strong> : pronom après le verbe, avec un trait d'union. <span class="ex-fr">Achète-le ! Pensons-y !</span></li>
+            <li><strong>Négatif</strong> : pronom avant le verbe, sans trait d'union. <span class="ex-fr">Ne le rate pas ! N'en apporte pas !</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 1 — Impératif affirmatif + pronom</h3>
+        <ol id="cj-imper-ex1">
+          <li>Penser aux séries (y, tu) → <input type="text" class="gap" data-answer="penses-y" style="width:130px"></li>
+          <li>Penser aux séries (y, nous) → <input type="text" class="gap" data-answer="pensons-y" style="width:130px"></li>
+          <li>Penser aux séries (y, vous) → <input type="text" class="gap" data-answer="pensez-y" style="width:130px"></li>
+          <li>Acheter le journal (le, tu) → <input type="text" class="gap" data-answer="achète-le" style="width:130px"></li>
+          <li>Acheter le journal (le, nous) → <input type="text" class="gap" data-answer="achetons-le" style="width:150px"></li>
+          <li>Acheter le journal (le, vous) → <input type="text" class="gap" data-answer="achetez-le" style="width:150px"></li>
+          <li>Parler de tes séries (en, tu) → <input type="text" class="gap" data-answer="parles-en" style="width:140px"></li>
+          <li>Parler de tes séries (en, nous) → <input type="text" class="gap" data-answer="parlons-en" style="width:140px"></li>
+          <li>Parler de tes séries (en, vous) → <input type="text" class="gap" data-answer="parlez-en" style="width:140px"></li>
+          <li>Aller sur une terrasse (y, tu) → <input type="text" class="gap" data-answer="vas-y" style="width:110px"></li>
+          <li>Aller sur une terrasse (y, nous) → <input type="text" class="gap" data-answer="allons-y" style="width:130px"></li>
+          <li>Aller sur une terrasse (y, vous) → <input type="text" class="gap" data-answer="allez-y" style="width:130px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 2 — Impératif négatif + pronom</h3>
+        <ol id="cj-imper-ex2">
+          <li>Ne pas rater le match (le, tu) → <input type="text" class="gap" data-answer="ne le rate pas" style="width:170px"></li>
+          <li>Ne pas rater le match (le, nous) → <input type="text" class="gap" data-answer="ne le ratons pas" style="width:190px"></li>
+          <li>Ne pas rater le match (le, vous) → <input type="text" class="gap" data-answer="ne le ratez pas" style="width:170px"></li>
+          <li>Ne plus discuter de la défaite (en, tu) → <input type="text" class="gap" data-answer="n'en discute plus" style="width:190px"></li>
+          <li>Ne plus discuter de la défaite (en, nous) → <input type="text" class="gap" data-answer="n'en discutons plus" style="width:210px"></li>
+          <li>Ne plus discuter de la défaite (en, vous) → <input type="text" class="gap" data-answer="n'en discutez plus" style="width:190px"></li>
+          <li>Ne pas apporter d'animal (en, tu) → <input type="text" class="gap" data-answer="n'en apporte pas" style="width:190px"></li>
+          <li>Ne pas apporter d'animal (en, nous) → <input type="text" class="gap" data-answer="n'en apportons pas" style="width:210px"></li>
+          <li>Ne pas apporter d'animal (en, vous) → <input type="text" class="gap" data-answer="n'en apportez pas" style="width:190px"></li>
+        </ol>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="exercise">
+        <h3>Ejercicio 3 — Quiz : autres verbes fréquents à l'impératif</h3>
+        <div id="cj-imper-qcm">
+          <div class="qcm-item" data-answer="b">
+            <p>1. Tu veux du gâteau ? Vas-y, … (manger, tu + en)</p>
+            <label><input type="radio" name="im1" value="a"> Mange-en</label>
+            <label><input type="radio" name="im1" value="b"> Manges-en</label>
+            <label><input type="radio" name="im1" value="c"> Manges-y</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>2. « Donne-moi ton numéro » : le pronom « moi » remplace…</p>
+            <label><input type="radio" name="im2" value="a"> la personne à qui on donne</label>
+            <label><input type="radio" name="im2" value="b"> le numéro</label>
+            <label><input type="radio" name="im2" value="c"> un lieu</label>
+          </div>
+          <div class="qcm-item" data-answer="c">
+            <p>3. Ne va pas au cinéma seul ! (négatif + y) :</p>
+            <label><input type="radio" name="im3" value="a"> Vas-y pas</label>
+            <label><input type="radio" name="im3" value="b"> Ne vas-y pas</label>
+            <label><input type="radio" name="im3" value="c"> N'y va pas</label>
+          </div>
+          <div class="qcm-item" data-answer="a">
+            <p>4. Écouter ce podcast (le, tu, affirmatif) :</p>
+            <label><input type="radio" name="im4" value="a"> Écoute-le</label>
+            <label><input type="radio" name="im4" value="b"> Écoutes-le</label>
+            <label><input type="radio" name="im4" value="c"> L'écoute</label>
+          </div>
+        </div>
+        <button class="check-btn">Cargar respuestas</button>
+        <div class="result"></div>
+      </div>
     </div>
   </section>
 
